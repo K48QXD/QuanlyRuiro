@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phân Tích Các Yếu Tố Rủi Ro Chi Phí Trong Đầu Tư Xây Dựng Tại Việt Nam</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9fc;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a3c8b 0%, #2a5caa 100%);
+            color: white;
+            padding: 30px 0;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)" /></svg>');
+            background-size: cover;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .university {
+            font-size: 18px;
+            margin-bottom: 5px;
+            opacity: 0.9;
+        }
+        
+        .faculty {
+            font-size: 16px;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+        
+        h1 {
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .student-info {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        
+        .student-info div {
+            margin-bottom: 5px;
+        }
+        
+        .nav-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            margin: 25px 0;
+            padding: 15px;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            list-style: none;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .nav-tabs li {
+            margin: 5px 10px;
+        }
+        
+        .nav-tabs a {
+            text-decoration: none;
+            color: #2a5caa;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-tabs a:hover {
+            background-color: #eef4ff;
+            transform: translateY(-2px);
+        }
+        
+        .nav-tabs a.active {
+            background-color: #2a5caa;
+            color: white;
+        }
+        
+        .nav-tabs i {
+            margin-right: 8px;
+        }
+        
+        .content-section {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+            padding: 25px;
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            color: #1a3c8b;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eef4ff;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 10px;
+            background-color: #eef4ff;
+            padding: 8px;
+            border-radius: 8px;
+            color: #2a5caa;
+        }
+        
+        h3 {
+            color: #2a5caa;
+            margin: 20px 0 15px;
+        }
+        
+        .intro-box {
+            background-color: #eef4ff;
+            border-left: 4px solid #2a5caa;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+        
+        .chart-container {
+            background-color: #f9fbfe;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px 0;
+            border: 1px solid #e1e8f5;
+        }
+        
+        .chart-title {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #1a3c8b;
+            font-weight: 600;
+        }
+        
+        .charts-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .chart-wrapper {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 1px solid #e1e8f5;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+        
+        th {
+            background-color: #2a5caa;
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 10px 15px;
+            border-bottom: 1px solid #e1e8f5;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9fbfe;
+        }
+        
+        tr:hover {
+            background-color: #eef4ff;
+        }
+        
+        .risk-level {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .level {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            width: 30%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .level-1 {
+            border-top: 5px solid #ff6b6b;
+        }
+        
+        .level-2 {
+            border-top: 5px solid #4ecdc4;
+        }
+        
+        .level-3 {
+            border-top: 5px solid #45b7d1;
+        }
+        
+        .level h4 {
+            margin-bottom: 10px;
+            color: #1a3c8b;
+        }
+        
+        .arrow-down {
+            font-size: 24px;
+            color: #2a5caa;
+            text-align: center;
+            margin: 10px 0;
+        }
+        
+        .conclusion-box {
+            background-color: #e8f4f8;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #45b7d1;
+        }
+        
+        .recommendation-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #2a5caa;
+        }
+        
+        footer {
+            background-color: #1a3c8b;
+            color: white;
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 40px;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .references {
+            text-align: left;
+            margin-top: 20px;
+            padding-left: 20px;
+        }
+        
+        .references li {
+            margin-bottom: 10px;
+        }
+        
+        .table-caption {
+            text-align: center;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #1a3c8b;
+            font-size: 18px;
+        }
+        
+        @media (max-width: 768px) {
+            .risk-level {
+                flex-direction: column;
+            }
+            
+            .level {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            
+            .charts-row {
+                flex-direction: column;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-tabs li {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .nav-tabs a {
+                justify-content: center;
+            }
+            
+            .student-info {
+                flex-direction: column;
+            }
+            
+            .student-info div {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="university">ĐẠI HỌC ĐÀ NẴNG</div>
+                <div class="faculty">TRƯỜNG ĐẠI HỌC BÁCH KHOA - KHOA QUẢN LÝ DỰ ÁN</div>
+                <h1>PHÂN TÍCH CÁC YẾU TỐ RỦI RO CHI PHÍ TRONG ĐẦU TƯ XÂY DỰNG TẠI VIỆT NAM: NGHIÊN CỨU TỔNG HỢP TỪ HỆ THỐNG QUẢN LÝ NHÀ NƯỚC ĐẾN THỰC TIỄN DỰ ÁN</h1>
+                
+                <div class="student-info">
+                    <div><strong>Học viên:</strong> Đỗ Văn Thạo</div>
+                    <div><strong>Lớp:</strong> K48.QXD</div>
+                    <div><strong>Môn học:</strong> Quản lý rủi ro dự án xây dựng</div>
+                    <div><strong>Giảng viên hướng dẫn:</strong> TS. Phạm Thị Trang</div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="nav-container">
+            <ul class="nav-tabs">
+                <li><a href="#intro" class="nav-link active" data-section="intro"><i class="fas fa-home"></i> Giới thiệu</a></li>
+                <li><a href="#chapter1" class="nav-link" data-section="chapter1"><i class="fas fa-book"></i> Chương 1</a></li>
+                <li><a href="#chapter2" class="nav-link" data-section="chapter2"><i class="fas fa-chart-bar"></i> Chương 2</a></li>
+                <li><a href="#chapter3" class="nav-link" data-section="chapter3"><i class="fas fa-tasks"></i> Chương 3</a></li>
+                <li><a href="#conclusion" class="nav-link" data-section="conclusion"><i class="fas fa-flag-checkered"></i> Kết luận</a></li>
+            </ul>
+        </div>
+        
+        <!-- Phần Giới thiệu -->
+        <section id="intro" class="content-section active">
+            <h2><i class="fas fa-home"></i> LỜI MỞ ĐẦU</h2>
+            
+            <div class="intro-box">
+                <h3>1. Tính cấp thiết của đề tài</h3>
+                <p>Ngành xây dựng đóng vai trò then chốt trong phát triển kinh tế - xã hội của Việt Nam, với tổng vốn đầu tư xây dựng hàng năm chiếm tỷ trọng lớn trong GDP. Tuy nhiên, tình trạng vượt chi phí, quyết toán sai lệch so với dự toán ban đầu vẫn là vấn đề nhức nhối, gây thất thoát lãng phí nguồn lực quốc gia. Việc nhận diện và quản lý hiệu quả các yếu tố rủi ro chi phí không chỉ là yêu cầu cấp thiết đối với từng dự án mà còn mang ý nghĩa vĩ mô trong việc nâng cao hiệu quả đầu tư toàn ngành.</p>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-title">TỔNG QUAN MỤC TIÊU NGHIÊN CỨU</div>
+                <canvas id="objectivesChart"></canvas>
+            </div>
+            
+            <h3>2. Mục tiêu nghiên cứu</h3>
+            <ul>
+                <li>Hệ thống hóa và phân tích đa cấp độ các yếu tố rủi ro ảnh hưởng đến chi phí đầu tư xây dựng tại Việt Nam.</li>
+                <li>Chỉ ra mối liên hệ nhân quả giữa rủi ro từ hệ thống quản lý nhà nước (cấp vĩ mô) với rủi ro trong thực tiễn triển khai dự án (cấp vi mô).</li>
+                <li>Đề xuất khung phân loại, phân bổ trách nhiệm và các biện pháp ứng phó tổng thể nhằm kiểm soát rủi ro chi phí.</li>
+            </ul>
+            
+            <h3>3. Phương pháp nghiên cứu</h3>
+            <ul>
+                <li><strong>Phương pháp tổng hợp và phân tích tài liệu thứ cấp:</strong> Nghiên cứu dựa trên tổng hợp 5 công trình nghiên cứu khoa học tiêu biểu đã được công bố, bao quát các khía cạnh khác nhau của vấn đề.</li>
+                <li><strong>Phương pháp so sánh và hệ thống hóa:</strong> So sánh, đối chiếu kết quả từ các nghiên cứu để rút ra điểm chung, đặc thù và mối liên hệ.</li>
+                <li><strong>Phương pháp phân loại và ma trận:</strong> Sử dụng các bảng biểu để phân loại, nhận dạng chi tiết và phân bổ trách nhiệm quản lý rủi ro.</li>
+            </ul>
+            
+            <h3>4. Kết cấu đề tài</h3>
+            <p>Đề tài gồm 3 chương:</p>
+            <ul>
+                <li><strong>Chương 1:</strong> Cơ sở lý luận về quản lý rủi ro chi phí trong đầu tư xây dựng.</li>
+                <li><strong>Chương 2:</strong> Phân tích đa cấp độ các yếu tố rủi ro chi phí – Tổng hợp từ 5 nghiên cứu điển hình.</li>
+                <li><strong>Chương 3:</strong> Đề xuất khung phân loại, phân bổ trách nhiệm và biện pháp ứng phó.</li>
+            </ul>
+        </section>
+        
+        <!-- Chương 1 -->
+        <section id="chapter1" class="content-section">
+            <h2><i class="fas fa-book"></i> CHƯƠNG 1: CƠ SỞ LÝ LUẬN VỀ QUẢN LÝ RỦI RO CHI PHÍ TRONG ĐẦU TƯ XÂY DỰNG</h2>
+            
+            <h3>1.1. Khái niệm về rủi ro và quản lý rủi ro dự án</h3>
+            <p>Rủi ro trong dự án xây dựng là sự kiện hoặc điều kiện không chắc chắn, nếu xảy ra, sẽ có tác động tích cực hoặc tiêu cực đến một hoặc nhiều mục tiêu của dự án như chi phí, thời gian, chất lượng. Quản lý rủi ro là quá trình có hệ thống nhằm nhận diện, phân tích, đánh giá, xử lý và giám sát rủi ro xuyên suốt vòng đời dự án.</p>
+            
+            <h3>1.2. Đặc thù của rủi ro chi phí trong đầu tư xây dựng</h3>
+            <ul>
+                <li><strong>Tính phức tạp và đa dạng:</strong> Liên quan đến nhiều bên tham gia (Nhà nước, chủ đầu tư, tư vấn, nhà thầu), nhiều giai đoạn (chuẩn bị, thiết kế, thi công, quyết toán) và chịu ảnh hưởng của nhiều yếu tố (kỹ thuật, kinh tế, xã hội, môi trường).</li>
+                <li><strong>Hậu quả nghiêm trọng:</strong> Rủi ro chi phí thường dẫn đến vượt dự toán, giảm hiệu quả đầu tư, thậm chí gây đình trệ dự án, thất thoát ngân sách nhà nước.</li>
+                <li><strong>Mối liên hệ chặt chẽ với các rủi ro khác:</strong> Rủi ro chi phí thường là hệ quả của rủi ro về tiến độ, chất lượng, kỹ thuật hoặc quản lý.</li>
+            </ul>
+            
+            <div class="chart-container">
+                <div class="chart-title">QUY TRÌNH QUẢN LÝ RỦI RO CHI PHÍ</div>
+                <canvas id="processChart"></canvas>
+            </div>
+            
+            <h3>1.3. Quy trình quản lý rủi ro chi phí</h3>
+            <p>Quy trình quản lý rủi ro chi phí tuân theo một chu kỳ khép kín, bao gồm các bước chính:</p>
+            <ol>
+                <li><strong>Nhận diện rủi ro:</strong> Xác định các sự kiện có thể ảnh hưởng đến chi phí.</li>
+                <li><strong>Phân tích định tính & định lượng rủi ro:</strong> Đánh giá khả năng xảy ra và mức độ tác động.</li>
+                <li><strong>Lập kế hoạch ứng phó:</strong> Xây dựng các chiến lược và biện pháp cụ thể.</li>
+                <li><strong>Thực thi và giám sát:</strong> Triển khai kế hoạch và theo dõi liên tục.</li>
+            </ol>
+        </section>
+        
+        <!-- Chương 2 -->
+        <section id="chapter2" class="content-section">
+            <h2><i class="fas fa-chart-bar"></i> CHƯƠNG 2: PHÂN TÍCH ĐA CẤP ĐỘ CÁC YẾU TỐ RỦI RO CHI PHÍ – TỔNG HỢP TỪ 5 NGHIÊN CỨU ĐIỂN HÌNH</h2>
+            
+            <h3>2.1. Giới thiệu 5 nghiên cứu cơ sở</h3>
+            <p>Đề tài được xây dựng dựa trên việc tổng hợp, phân tích và hệ thống hóa kết quả từ 5 nghiên cứu khoa học sau:</p>
+            
+            <div class="table-container">
+                <div class="table-caption">BẢNG 2.1: THÔNG TIN 5 NGHIÊN CỨU CƠ SỞ</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Tên Bài Báo / Nghiên Cứu</th>
+                            <th>Tác Giả</th>
+                            <th>Năm</th>
+                            <th>Tạp Chí / Nguồn</th>
+                            <th>Phạm Vi & Trọng Tâm</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Các yếu tố rủi ro ảnh hưởng chi phí triển khai các dự án đầu tư xây dựng</td>
+                            <td>Nhóm tác giả ĐH Mở Tp.HCM & ĐH Bách Khoa Tp.HCM</td>
+                            <td>2021</td>
+                            <td>Tạp chí Khoa học</td>
+                            <td>Công trình Xanh (CTX). 32 yếu tố, 6 nhóm.</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Nghiên cứu các nhân tố ảnh hưởng đến giá trị quyết toán vốn đầu tư dự án xây dựng huyện Tây Sơn, tỉnh Bình Định</td>
+                            <td>Phạm Hải Chiến, Nguyễn Văn Tín</td>
+                            <td>2020</td>
+                            <td>Tạp chí Vật liệu & Xây dựng</td>
+                            <td>Dự án vốn Nhà nước tại địa phương. 24 nhân tố, 6 nhóm.</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Các yếu tố tác động đến quản lý nhà nước về chi phí đầu tư xây dựng</td>
+                            <td>ThS. Bùi Hồng Minh</td>
+                            <td>Không rõ</td>
+                            <td>Bài viết chuyên đề</td>
+                            <td>Hệ thống QLNN về chi phí. 10 yếu tố tác động đến hiệu quả QLNN.</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Các yếu tố ảnh hưởng đến việc tăng chi phí các dự án đầu tư xây dựng kết cấu hạ tầng giao thông</td>
+                            <td>ThS. Phạm Thị Thanh Nhàn</td>
+                            <td>2022</td>
+                            <td>Tạp chí chuyên ngành</td>
+                            <td>Hạ tầng Giao thông. Phân loại theo yếu tố bên trong/bên ngoài.</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Các nhân tố ảnh hưởng đến sự biến động chi phí đầu tư xây dựng công trình thủy lợi trong giai đoạn thi công</td>
+                            <td>Trần Thị Hồng Phúc</td>
+                            <td>2020</td>
+                            <td>Bài báo khoa học</td>
+                            <td>Công trình Thủy lợi, giai đoạn thi công. 7 nhóm nhân tố (EFA).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h3>2.2. Mô hình phân tích đa cấp độ rủi ro chi phí</h3>
+            <p>Kết quả tổng hợp từ 5 nghiên cứu cho thấy rủi ro chi phí trong đầu tư xây dựng tại Việt Nam tồn tại ở 3 cấp độ có mối quan hệ nhân quả chặt chẽ:</p>
+            
+            <div class="risk-level">
+                <div class="level level-1">
+                    <h4>CẤP ĐỘ 1: HỆ THỐNG/VĨ MÔ</h4>
+                    <p>(Nền tảng, Môi trường thể chế)</p>
+                    <div class="arrow-down">↓</div>
+                    <p>Tạo ra môi trường rủi ro, quy định "luật chơi"</p>
+                </div>
+                
+                <div class="level level-2">
+                    <h4>CẤP ĐỘ 2: LOẠI HÌNH DỰ ÁN/ĐỊA PHƯƠNG</h4>
+                    <p>(Đặc thù, Bối cảnh cụ thể)</p>
+                    <div class="arrow-down">↓</div>
+                    <p>Hiện thực hóa và cụ thể hóa rủi ro</p>
+                </div>
+                
+                <div class="level level-3">
+                    <h4>CẤP ĐỘ 3: THỰC THI/VI MÔ</h4>
+                    <p>(Hành động của các bên tham gia)</p>
+                    <div class="arrow-down">↓</div>
+                    <p>Biểu hiện trực tiếp, Kết quả cuối cùng</p>
+                </div>
+            </div>
+            
+            <div class="conclusion-box">
+                <h4>RỦI RO CHI PHÍ PHÁT SINH (Vượt dự toán, Quyết toán sai lệch)</h4>
+            </div>
+            
+            <div class="charts-row">
+                <div class="chart-wrapper">
+                    <div class="chart-container">
+                        <div class="chart-title">PHÂN BỐ YẾU TỐ RỦI RO THEO CẤP ĐỘ</div>
+                        <canvas id="riskLevelChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-wrapper">
+                    <div class="chart-container">
+                        <div class="chart-title">TÁC ĐỘNG CỦA RỦI RO HỆ THỐNG VĨ MÔ</div>
+                        <canvas id="macroRiskChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>2.2.1. Cấp độ 1: Rủi ro từ Hệ thống Quản lý Nhà nước (Bài báo 3)</h3>
+            <ul>
+                <li><strong>Yếu tố then chốt:</strong> Mô hình tổ chức và năng lực của bộ máy QLNN (Điểm TB: 4.85).</li>
+                <li><strong>Các rủi ro "gốc rễ":</strong>
+                    <ul>
+                        <li>Sự chồng chéo, thiếu đồng bộ của các cơ chế chính sách, pháp luật.</li>
+                        <li>Tính phức tạp và chậm cập nhật của hệ thống công cụ quản lý (định mức, giá).</li>
+                        <li>Năng lực hạn chế của đội ngũ cán bộ QLNN từ Trung ương đến địa phương.</li>
+                        <li>Hệ thống cơ sở dữ liệu chưa hiệu quả.</li>
+                    </ul>
+                </li>
+                <li><strong>Vai trò:</strong> Tạo ra môi trường pháp lý và hành chính bất ổn, làm gia tăng rủi ro tiềm ẩn cho tất cả các dự án.</li>
+            </ul>
+            
+            <h3>2.2.2. Cấp độ 2: Rủi ro đặc thù theo Loại hình Dự án và Địa phương</h3>
+            <ul>
+                <li><strong>Rủi ro trong dự án Công trình Xanh (Bài báo 1):</strong> Xuất phát từ yêu cầu kỹ thuật cao, bao gồm Thiết kế phức tạp, Chi phí CTX (tư vấn, chứng nhận), Vật liệu xanh (giá cao, khan hiếm).</li>
+                <li><strong>Rủi ro trong dự án Hạ tầng Giao thông & Thủy lợi (Bài báo 4 & 5):</strong> Gắn liền với quy mô và điều kiện tự nhiên - xã hội, bao gồm Yếu tố bên ngoài (Kinh tế vĩ mô, Pháp lý, Tự nhiên) và Yếu tố bên trong (Năng lực các bên). Kết quả EFA từ Bài 5 chỉ ra Năng lực nhà thầu, Chính sách và Kinh tế là 3 nhóm ảnh hưởng lớn nhất.</li>
+            </ul>
+            
+            <h3>2.2.3. Cấp độ 3: Rủi ro trong Thực thi và Quyết toán Dự án (Bài báo 2)</h3>
+            <p>Nghiên cứu tại địa phương chỉ ra các nhân tố ảnh hưởng hàng đầu đến sai lệch quyết toán:</p>
+            <ol>
+                <li>Xác định cự ly vận chuyển vật liệu sai (Vấn đề từ tư vấn và dự toán).</li>
+                <li>Khó khăn tài chính của chủ đầu tư.</li>
+                <li>Trượt giá vật liệu.</li>
+                <li>Công tác GPMB chậm.</li>
+            </ol>
+            
+            <h3>2.3. Mối liên hệ xuyên cấp độ</h3>
+            <ul>
+                <li>Rủi ro "Năng lực chủ đầu tư cấp xã" (Cấp 3) là hệ quả của "Năng lực đội ngũ cán bộ QLNN địa phương yếu" (Cấp 1).</li>
+                <li>Rủi ro "Đơn giá, định mức thiếu sót" (Cấp 3) bắt nguồn từ "Tính phức tạp của công cụ QL và hệ thống CSDL kém" (Cấp 1).</li>
+                <li>Rủi ro "Chi phí CTX cao" (Cấp 2) trầm trọng hơn do thiếu "Chính sách hỗ trợ, ưu đãi từ Nhà nước" (Cấp 1).</li>
+            </ul>
+            
+            <div class="conclusion-box">
+                <h4>Kết luận Chương 2:</h4>
+                <p>Rủi ro chi phí trong đầu tư xây dựng tại Việt Nam là một hệ thống phức tạp, đa tầng và có quan hệ nhân quả. Việc chỉ tập trung xử lý rủi ro ở cấp độ dự án (vi mô) mà không cải thiện môi trường thể chế (vĩ mô) sẽ khó đạt được hiệu quả bền vững.</p>
+            </div>
+        </section>
+        
+        <!-- Chương 3 -->
+        <section id="chapter3" class="content-section">
+            <h2><i class="fas fa-tasks"></i> CHƯƠNG 3: ĐỀ XUẤT KHUNG PHÂN LOẠI, PHÂN BỔ TRÁCH NHIỆM VÀ BIỆN PHÁP ỨNG PHÓ</h2>
+            
+            <p>Từ kết quả phân tích ở Chương 2, chương này xây dựng một khung công cụ hỗ trợ cho công tác quản lý rủi ro chi phí trong thực tiễn.</p>
+            
+            <div class="chart-container">
+                <div class="chart-title">PHÂN LOẠI 10 NHÓM NHÂN TỐ RỦI RO CHI PHÍ CHÍNH</div>
+                <canvas id="riskFactorsChart"></canvas>
+            </div>
+            
+            <h3>3.1. Khung phân loại và nhận dạng chi tiết các nhân tố rủi ro</h3>
+            
+            <div class="table-container">
+                <div class="table-caption">BẢNG 3.1: PHÂN LOẠI CÁC NHÓM NHÂN TỐ RỦI RO CHI PHÍ CHÍNH</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Nhóm Nhân Tố Rủi Ro</th>
+                            <th>Mô Tả Ngắn Gọn</th>
+                            <th>Nguồn Tham Chiếu (Bài báo)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Chủ đầu tư</td>
+                            <td>Năng lực, kinh nghiệm, khả năng tài chính và quyết định của chủ đầu tư</td>
+                            <td>Bài 2, 4, 5</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Đơn vị Tư vấn (TK & GS)</td>
+                            <td>Năng lực, kinh nghiệm, chất lượng khảo sát, thiết kế, giám sát</td>
+                            <td>Bài 2, 4, 5</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Nhà thầu Thi công</td>
+                            <td>Năng lực thi công, quản lý tài chính, kinh nghiệm, giám sát hiện trường</td>
+                            <td>Bài 2, 4, 5</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Hợp đồng & Đấu thầu</td>
+                            <td>Chất lượng hợp đồng, phương thức lựa chọn nhà thầu, điều khoản thanh toán</td>
+                            <td>Bài 1, 2, 4</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Thiết kế & Kỹ thuật</td>
+                            <td>Sai sót thiết kế, thay đổi thiết kế, công nghệ thi công phức tạp</td>
+                            <td>Bài 1, 4, 5</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>Vật tư & Vật liệu</td>
+                            <td>Biến động giá, khan hiếm, chất lượng không đảm bảo, vận chuyển</td>
+                            <td>Bài 1, 2, 3, 4, 5</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>Điều kiện Thực hiện</td>
+                            <td>Điều kiện địa chất, thời tiết, mặt bằng thi công, GPMB</td>
+                            <td>Bài 2, 4, 5</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>Tài chính & Kinh tế vĩ mô</td>
+                            <td>Lạm phát, lãi suất, khó khăn tài chính của các bên, tỷ giá</td>
+                            <td>Bài 2, 3, 4, 5</td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td>Chính sách Pháp lý</td>
+                            <td>Thay đổi chính sách, chồng chéo pháp luật, hệ thống định mức/giá</td>
+                            <td>Bài 2, 3, 4, 5</td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td>Môi trường Xã hội</td>
+                            <td>Phản đối của dân cư, vấn đề đền bù, tái định cư</td>
+                            <td>Bài 2, 4, 5</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="table-container">
+                <div class="table-caption">BẢNG 3.2: NHẬN DẠNG CHI TIẾT CÁC NHÂN TỐ RỦI RO</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã</th>
+                            <th>Nhân Tố Rủi Ro Cụ Thể</th>
+                            <th>Nhóm</th>
+                            <th>Tính Chất</th>
+                            <th>Môi Trường</th>
+                            <th>Khả Năng Tính Toán</th>
+                            <th>Tác Động Chính</th>
+                            <th>Mức Độ Ảnh Hưởng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>CDT1</td>
+                            <td>Năng lực chuyên môn chủ đầu tư cấp cơ sở còn hạn chế</td>
+                            <td>1</td>
+                            <td>Cụ thể</td>
+                            <td>Trong</td>
+                            <td>Trung bình</td>
+                            <td>Chi phí, Chất lượng</td>
+                            <td>Cao</td>
+                        </tr>
+                        <tr>
+                            <td>CDT2</td>
+                            <td>Khó khăn tài chính của chủ đầu tư</td>
+                            <td>1</td>
+                            <td>Cụ thể</td>
+                            <td>Trong</td>
+                            <td>Cao</td>
+                            <td>Thời gian, Chi phí</td>
+                            <td>Rất Cao</td>
+                        </tr>
+                        <tr>
+                            <td>CDT3</td>
+                            <td>Chậm trễ GPMB, phối hợp với địa phương</td>
+                            <td>1</td>
+                            <td>Cụ thể</td>
+                            <td>Trong/ Ngoài</td>
+                            <td>Trung bình</td>
+                            <td>Thời gian, Chi phí</td>
+                            <td>Rất Cao</td>
+                        </tr>
+                        <tr>
+                            <td>TV1</td>
+                            <td>Khảo sát địa hình, địa chất không chính xác</td>
+                            <td>2</td>
+                            <td>Cụ thể</td>
+                            <td>Trong</td>
+                            <td>Trung bình</td>
+                            <td>Chi phí, Chất lượng</td>
+                            <td>Cao</td>
+                        </tr>
+                        <tr>
+                            <td>TV2</td>
+                            <td>Thiết kế không hoàn chỉnh, sai sót</td>
+                            <td>2</td>
+                            <td>Cụ thể</td>
+                            <td>Trong</td>
+                            <td>Trung bình</td>
+                            <td>Chi phí, Thời gian</td>
+                            <td>Cao</td>
+                        </tr>
+                        <tr>
+                            <td>TV3</td>
+                            <td>Xác định cự ly vận chuyển vật liệu sai</td>
+                            <td>2</td>
+                            <td>Cụ thể</td>
+                            <td>Trong</td>
+                            <td>Cao</td>
+                            <td>Chi phí</td>
+                            <td>Rất Cao</td>
+                        </tr>
+                        <tr>
+                            <td>NTC1</td>
+                            <td>Năng lực nhà thầu thi công hạn chế</td>
+                            <td>3</td>
+                            <td>Cụ thể</td>
+                            <td>Trong</td>
+                            <td>Trung bình</td>
+                            <td>Chất lượng, Thời gian</td>
+                            <td>Cao</td>
+                        </tr>
+                        <tr>
+                            <td>NTC2</td>
+                            <td>Nhà thầu khó khăn tài chính</td>
+                            <td>3</td>
+                            <td>Cụ thể</td>
+                            <td>Trong</td>
+                            <td>Cao</td>
+                            <td>Thời gian, Chi phí</td>
+                            <td>Cao</td>
+                        </tr>
+                        <tr>
+                            <td>HD1</td>
+                            <td>Phương thức đánh giá hồ sơ theo giá thấp nhất</td>
+                            <td>4</td>
+                            <td>Chung</td>
+                            <td>Trong</td>
+                            <td>Cao</td>
+                            <td>Chi phí, Chất lượng</td>
+                            <td>Cao</td>
+                        </tr>
+                        <tr>
+                            <td>TK1</td>
+                            <td>Thiết kế phức tạp (CT Xanh)</td>
+                            <td>5</td>
+                            <td>Cụ thể</td>
+                            <td>Trong</td>
+                            <td>Cao</td>
+                            <td>Chi phí</td>
+                            <td>Cao</td>
+                        </tr>
+                        <tr>
+                            <td>VT1</td>
+                            <td>Trượt giá, biến động giá vật liệu</td>
+                            <td>6</td>
+                            <td>Chung</td>
+                            <td>Ngoài</td>
+                            <td>Trung bình</td>
+                            <td>Chi phí</td>
+                            <td>Rất Cao</td>
+                        </tr>
+                        <tr>
+                            <td>VT2</td>
+                            <td>Vật liệu xanh khan hiếm, đắt đỏ</td>
+                            <td>6</td>
+                            <td>Cụ thể</td>
+                            <td>Trong/ Ngoài</td>
+                            <td>Cao</td>
+                            <td>Chi phí</td>
+                            <td>Cao</td>
+                        </tr>
+                        <tr>
+                            <td>ĐK1</td>
+                            <td>Điều kiện địa chất phức tạp</td>
+                            <td>7</td>
+                            <td>Cụ thể</td>
+                            <td>Ngoài</td>
+                            <td>Thấp</td>
+                            <td>Chi phí, Thời gian</td>
+                            <td>Cao</td>
+                        </tr>
+                        <tr>
+                            <td>ĐK2</td>
+                            <td>Thời tiết bất lợi</td>
+                            <td>7</td>
+                            <td>Chung</td>
+                            <td>Ngoài</td>
+                            <td>Thấp</td>
+                            <td>Thời gian, Chi phí</td>
+                            <td>Trung bình</td>
+                        </tr>
+                        <tr>
+                            <td>TC1</td>
+                            <td>Lạm phát cao</td>
+                            <td>8</td>
+                            <td>Chung</td>
+                            <td>Ngoài</td>
+                            <td>Trung bình</td>
+                            <td>Chi phí</td>
+                            <td>Rất Cao</td>
+                        </tr>
+                        <tr>
+                            <td>CS1</td>
+                            <td>Thay đổi chính sách pháp luật thường xuyên</td>
+                            <td>9</td>
+                            <td>Chung</td>
+                            <td>Ngoài</td>
+                            <td>Thấp</td>
+                            <td>Chi phí, Thời gian</td>
+                            <td>Rất Cao</td>
+                        </tr>
+                        <tr>
+                            <td>CS2</td>
+                            <td>Hệ thống định mức, đơn giá thiếu sót, phức tạp</td>
+                            <td>9</td>
+                            <td>Chung</td>
+                            <td>Ngoài</td>
+                            <td>Trung bình</td>
+                            <td>Chi phí</td>
+                            <td>Cao</td>
+                        </tr>
+                        <tr>
+                            <td>XH1</td>
+                            <td>Phản đối của dân cư về đền bù GPMB</td>
+                            <td>10</td>
+                            <td>Cụ thể</td>
+                            <td>Ngoài</td>
+                            <td>Thấp</td>
+                            <td>Thời gian, Chi phí</td>
+                            <td>Cao</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h3>3.2. Phân bổ trách nhiệm quản lý rủi ro</h3>
+            <p>Việc phân bổ trách nhiệm rõ ràng là nền tảng để các biện pháp ứng phó được thực thi hiệu quả.</p>
+            
+            <div class="chart-container">
+                <div class="chart-title">PHÂN BỔ TRÁCH NHIỆM QUẢN LÝ RỦI RO</div>
+                <canvas id="responsibilityChart"></canvas>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Nhóm Rủi Ro</th>
+                            <th>Chủ Thể Chịu Trách Nhiệm Chính</th>
+                            <th>Biện Pháp Quản Lý Chủ Đạo</th>
+                            <th>Căn Cứ Từ Nghiên Cứu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Rủi ro Chính sách Pháp lý</td>
+                            <td>Cơ Quan QLNN (Bộ XD, Chính phủ)</td>
+                            <td>Hoàn thiện, ổn định hệ thống văn bản; Số hóa CSDL định mức, giá.</td>
+                            <td>Bài 3 (Yếu tố 1,3,4)</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Rủi ro Kinh tế Vĩ mô</td>
+                            <td>Cơ Quan QLNN & Chủ Đầu Tư</td>
+                            <td>Cơ chế điều chỉnh giá; Dự phòng tài chính cho biến động.</td>
+                            <td>Bài 2, 3, 5 (TC1)</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Rủi ro Năng lực Chủ đầu tư</td>
+                            <td>Chủ Đầu Tư & Cơ Quan QLNN cấp trên</td>
+                            <td>Đào tạo, bồi dưỡng nâng cao năng lực; Giám sát chặt chẽ.</td>
+                            <td>Bài 2 (CĐT1, CĐT2)</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Rủi ro Tư vấn Thiết kế</td>
+                            <td>Đơn Vị Tư Vấn & Chủ Đầu Tư</td>
+                            <td>Lựa chọn tư vấn có năng lực; Thẩm định kỹ hồ sơ thiết kế, dự toán.</td>
+                            <td>Bài 2 (NTTV5), Bài 5</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Rủi ro Nhà thầu Thi công</td>
+                            <td>Nhà Thầu Thi Công & Chủ Đầu Tư/Tư vấn GS</td>
+                            <td>Đánh giá năng lực trước khi giao thầu; Giám sát chặt chẽ hiện trường.</td>
+                            <td>Bài 4, 5</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>Rủi ro GPMB & Xã hội</td>
+                            <td>Chính Quyền Địa Phương & Chủ Đầu Tư</td>
+                            <td>Công khai, minh bạch chính sách đền bù; Đối thoại với dân.</td>
+                            <td>Bài 2 (CĐT2), Bài 4, 5</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>Rủi ro Hợp đồng & Đấu thầu</td>
+                            <td>Chủ Đầu Tư</td>
+                            <td>Sử dụng phương thức lựa chọn nhà thầu hợp lý (không chỉ giá thấp); Soạn thảo hợp đồng chặt chẽ.</td>
+                            <td>Bài 4, 5</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>Rủi ro Vật tư, Vật liệu</td>
+                            <td>Nhà Thầu & Chủ Đầu Tư</td>
+                            <td>Ký kết hợp đồng cung ứng dài hạn; Dự trữ hợp lý; Có phương án thay thế.</td>
+                            <td>Bài 1, 4</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h3>3.3. Các biện pháp ứng phó tổng thể</h3>
+            <p>Dựa trên phân loại và phân bổ trách nhiệm, đề xuất các nhóm biện pháp ứng phó theo chiến lược quản lý rủi ro:</p>
+            
+            <div class="recommendation-card">
+                <h4>1. Nhóm biện pháp Ứng phó Chiến lược </h4>
+                <p><strong>Đối với Rủi ro Hệ thống (Cấp độ 1):</strong></p>
+                <ul>
+                    <li><strong>Hoàn thiện thể chế:</strong> Rà soát, hợp nhất hệ thống văn bản pháp luật, giảm chồng chéo.</li>
+                    <li><strong>Kiện toàn tổ chức:</strong> Tăng cường năng lực, nhân lực cho bộ máy QLNN về chi phí từ Trung ương đến địa phương.</li>
+                    <li><strong>Đầu tư công nghệ:</strong> Xây dựng và vận hành hiệu quả hệ thống cơ sở dữ liệu quốc gia về định mức, giá xây dựng số hóa.</li>
+                </ul>
+            </div>
+            
+            <div class="recommendation-card">
+                <h4>2. Nhóm biện pháp Ứng phó Tác nghiệp</h4>
+                <p><strong>Giảm thiểu rủi ro có thể kiểm soát:</strong></p>
+                <ul>
+                    <li><strong>Rủi ro từ năng lực các bên:</strong> Tăng cường đào tạo, đánh giá năng lực kỹ trước khi lựa chọn, giám sát chặt trong quá trình thực hiện.</li>
+                    <li><strong>Rủi ro thiết kế:</strong> Ứng dụng BIM (Mô hình hóa thông tin công trình) để phát hiện xung đột thiết kế sớm, nâng cao độ chính xác của khối lượng.</li>
+                    <li><strong>Rủi ro vật tư:</strong> Lập kế hoạch mua sắm sớm, đa dạng hóa nguồn cung, ký hợp đồng khung dài hạn.</li>
+                </ul>
+                
+                <p><strong>Chuyển giao rủi ro có thể chia sẻ:</strong></p>
+                <ul>
+                    <li>Đưa điều khoản điều chỉnh giá vào hợp đồng để chia sẻ rủi ro biến động giá với nhà thầu/nhà cung cấp.</li>
+                    <li>Mua bảo hiểm công trình, bảo hiểm trách nhiệm nghề nghiệp cho tư vấn.</li>
+                </ul>
+                
+                <p><strong>Chấp nhận và lập kế hoạch dự phòng cho rủi ro khó tránh khỏi:</strong></p>
+                <ul>
+                    <li>Đối với rủi ro thiên tai, thay đổi chính sách: Trích lập quỹ dự phòng rủi ro đủ lớn (khuyến nghị 5-15% tùy dự án) trong tổng mức đầu tư.</li>
+                    <li>Xây dựng kế hoạch ứng phó khẩn cấp cho các kịch bản rủi ro cụ thể.</li>
+                </ul>
+                
+                <p><strong>Tránh né một phần rủi ro:</strong></p>
+                <ul>
+                    <li>Lựa chọn công nghệ thi công, vật liệu đã được kiểm chứng, phù hợp với điều kiện trong nước.</li>
+                    <li>Trong giai đoạn chuẩn bị, tiến hành phân tích kỹ lưỡng các yếu tố địa chất, xã hội để lựa chọn phương án/địa điểm tối ưu, giảm thiểu rủi ro tiềm ẩn.</li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- Kết luận -->
+        <section id="conclusion" class="content-section">
+            <h2><i class="fas fa-flag-checkered"></i> KẾT LUẬN VÀ KIẾN NGHỊ</h2>
+            
+            <div class="conclusion-box">
+                <h3>1. Kết luận</h3>
+                <ol>
+                    <li>Rủi ro chi phí trong đầu tư xây dựng tại Việt Nam là một hệ thống phức tạp, tồn tại ở ba cấp độ có mối quan hệ nhân quả chặt chẽ: (1) Hệ thống quản lý nhà nước, (2) Loại hình dự án/địa phương, và (3) Thực thi dự án.</li>
+                    <li>Các yếu tố rủi ro không tồn tại biệt lập. Những bất cập ở cấp độ vĩ mô (thể chế, chính sách) là nguồn gốc làm trầm trọng hóa các rủi ro ở cấp độ vi mô (năng lực chủ đầu tư, sai sót dự toán, GPMB chậm).</li>
+                    <li>Để quản lý rủi ro chi phí hiệu quả, cần tiếp cận đồng bộ và toàn diện, kết hợp giữa việc hoàn thiện thể chế, nâng cao năng lực của tất cả các bên tham gia và áp dụng các công cụ, biện pháp quản lý phù hợp ở từng giai đoạn của dự án.</li>
+                </ol>
+            </div>
+            
+            <h3>2. Kiến nghị</h3>
+            
+            <div class="charts-row">
+                <div class="chart-wrapper">
+                    <div class="chart-container">
+                        <div class="chart-title">KIẾN NGHỊ THEO NHÓM ĐỐI TƯỢNG</div>
+                        <canvas id="recommendationsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="recommendation-card">
+                <h4>Đối với Cơ quan Quản lý Nhà nước:</h4>
+                <p>Cần ưu tiên cải cách thể chế, đơn giản hóa thủ tục, số hóa hệ thống định mức giá, và tăng cường đào tạo nâng cao năng lực cho đội ngũ cán bộ quản lý, đặc biệt ở cấp địa phương.</p>
+            </div>
+            
+            <div class="recommendation-card">
+                <h4>Đối với Chủ đầu tư và các Ban QLDA:</h4>
+                <p>Cần chủ động nâng cao năng lực quản lý dự án, áp dụng các công cụ quản lý hiện đại (BIM, phần mềm QLDA), thực hiện nghiêm túc công tác đánh giá rủi ro và lập kế hoạch ứng phó ngay từ giai đoạn chuẩn bị dự án.</p>
+            </div>
+            
+            <div class="recommendation-card">
+                <h4>Đối với Nhà thầu và Đơn vị tư vấn:</h4>
+                <p>Cần tuân thủ đạo đức nghề nghiệp, không ngừng nâng cao năng lực chuyên môn, chủ động đề xuất các giải pháp tối ưu về kỹ thuật và quản lý để kiểm soát chi phí.</p>
+            </div>
+            
+            <div class="recommendation-card">
+                <h4>Hướng nghiên cứu tiếp theo:</h4>
+                <p>Nghiên cứu định lượng để đo lường trọng số ảnh hưởng cụ thể của từng nhóm yếu tố rủi ro; Nghiên cứu ứng dụng các công nghệ mới như Trí tuệ nhân tạo (AI) và Blockchain trong việc dự báo, cảnh báo sớm và kiểm soát minh bạch các rủi ro chi phí.</p>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-title">TỔNG HỢP ẢNH HƯỞNG CỦA CÁC YẾU TỐ RỦI RO</div>
+                <canvas id="summaryChart"></canvas>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h3>TÀI LIỆU THAM KHẢO</h3>
+                <ol class="references">
+                    <li>Nhóm tác giả ĐH Mở Tp.HCM & ĐH Bách Khoa Tp.HCM (2021). Các yếu tố rủi ro ảnh hưởng chi phí triển khai các dự án đầu tư xây dựng. Tạp chí Khoa học.</li>
+                    <li>Phạm Hải Chiến, Nguyễn Văn Tín (2020). Nghiên cứu các nhân tố ảnh hưởng đến giá trị quyết toán vốn đầu tư dự án xây dựng huyện Tây Sơn, tỉnh Bình Định. Tạp chí Vật liệu & Xây dựng.</li>
+                    <li>Bùi Hồng Minh. Các yếu tố tác động đến quản lý nhà nước về chi phí đầu tư xây dựng.</li>
+                    <li>Phạm Thị Thanh Nhàn (2022). Các yếu tố ảnh hưởng đến việc tăng chi phí các dự án đầu tư xây dựng kết cấu hạ tầng giao thông. Tạp chí chuyên ngành.</li>
+                    <li>Trần Thị Hồng Phúc (2020). Các nhân tố ảnh hưởng đến sự biến động chi phí đầu tư xây dựng công trình thủy lợi trong giai đoạn thi công. Bài báo khoa học.</li>
+                </ol>
+                
+                <p style="margin-top: 30px; font-size: 14px; opacity: 0.8;">© 2026 -  Đỗ Văn Thạo - Lớp K48.QXD - Trường Đại học Bách Khoa Đà Nẵng</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Xử lý điều hướng tabs
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Xóa class active từ tất cả các tab và section
+                document.querySelectorAll('.nav-link').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Thêm class active cho tab và section được chọn
+                this.classList.add('active');
+                const targetSection = this.getAttribute('data-section');
+                document.getElementById(targetSection).classList.add('active');
+                
+                // Cuộn đến phần đầu của section
+                document.getElementById(targetSection).scrollIntoView({behavior: 'smooth'});
+            });
+        });
+        
+        // Biểu đồ 1: Mục tiêu nghiên cứu
+        const objectivesCtx = document.getElementById('objectivesChart').getContext('2d');
+        const objectivesChart = new Chart(objectivesCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Hệ thống hóa yếu tố rủi ro', 'Phân tích mối liên hệ nhân quả', 'Đề xuất khung phân loại'],
+                datasets: [{
+                    data: [35, 35, 30],
+                    backgroundColor: ['#ff6b6b', '#4ecdc4', '#45b7d1'],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            usePointStyle: true,
+                            font: {
+                                size: 13
+                            }
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Biểu đồ 2: Quy trình quản lý rủi ro
+        const processCtx = document.getElementById('processChart').getContext('2d');
+        const processChart = new Chart(processCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Nhận diện rủi ro', 'Phân tích rủi ro', 'Lập kế hoạch ứng phó', 'Thực thi & Giám sát'],
+                datasets: [{
+                    label: 'Mức độ quan trọng',
+                    data: [90, 85, 80, 75],
+                    backgroundColor: 'rgba(74, 144, 226, 0.2)',
+                    borderColor: '#4a90e2',
+                    borderWidth: 2,
+                    pointBackgroundColor: '#4a90e2',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    r: {
+                        angleLines: {
+                            display: true
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 100,
+                        ticks: {
+                            display: false
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+        
+        // Biểu đồ 3: Phân bố yếu tố rủi ro theo cấp độ
+        const riskLevelCtx = document.getElementById('riskLevelChart').getContext('2d');
+        const riskLevelChart = new Chart(riskLevelCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Cấp độ 1: Vĩ mô', 'Cấp độ 2: Loại hình dự án', 'Cấp độ 3: Vi mô'],
+                datasets: [{
+                    label: 'Số lượng yếu tố rủi ro',
+                    data: [12, 18, 24],
+                    backgroundColor: ['#ff6b6b', '#4ecdc4', '#45b7d1'],
+                    borderColor: ['#ff5252', '#26a69a', '#29b6f6'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Số lượng yếu tố'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+        
+        // Biểu đồ 4: Tác động của rủi ro hệ thống vĩ mô
+        const macroRiskCtx = document.getElementById('macroRiskChart').getContext('2d');
+        const macroRiskChart = new Chart(macroRiskCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Chồng chéo chính sách', 'Công cụ quản lý phức tạp', 'Năng lực cán bộ hạn chế', 'CSDL không hiệu quả'],
+                datasets: [{
+                    data: [30, 25, 30, 15],
+                    backgroundColor: ['#ff6b6b', '#ffa726', '#66bb6a', '#42a5f5'],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 15,
+                            usePointStyle: true
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Biểu đồ 5: Phân loại 10 nhóm nhân tố rủi ro
+        const riskFactorsCtx = document.getElementById('riskFactorsChart').getContext('2d');
+        const riskFactorsChart = new Chart(riskFactorsCtx, {
+            type: 'polarArea',
+            data: {
+                labels: ['Chủ đầu tư', 'Đơn vị tư vấn', 'Nhà thầu', 'Hợp đồng & Đấu thầu', 'Thiết kế & Kỹ thuật', 'Vật tư & Vật liệu', 'Điều kiện thực hiện', 'Tài chính & Kinh tế', 'Chính sách Pháp lý', 'Môi trường Xã hội'],
+                datasets: [{
+                    label: 'Mức độ ảnh hưởng',
+                    data: [85, 80, 75, 70, 65, 90, 60, 85, 80, 55],
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.6)',
+                        'rgba(54, 162, 235, 0.6)',
+                        'rgba(255, 206, 86, 0.6)',
+                        'rgba(75, 192, 192, 0.6)',
+                        'rgba(153, 102, 255, 0.6)',
+                        'rgba(255, 159, 64, 0.6)',
+                        'rgba(255, 99, 132, 0.6)',
+                        'rgba(54, 162, 235, 0.6)',
+                        'rgba(255, 206, 86, 0.6)',
+                        'rgba(75, 192, 192, 0.6)'
+                    ],
+                    borderColor: [
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 159, 64, 1)',
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(75, 192, 192, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            padding: 15,
+                            usePointStyle: true,
+                            font: {
+                                size: 11
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    r: {
+                        ticks: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Biểu đồ 6: Phân bổ trách nhiệm quản lý rủi ro
+        const responsibilityCtx = document.getElementById('responsibilityChart').getContext('2d');
+        const responsibilityChart = new Chart(responsibilityCtx, {
+            type: 'horizontalBar',
+            data: {
+                labels: ['Cơ quan QLNN', 'Chủ đầu tư', 'Đơn vị tư vấn', 'Nhà thầu', 'Chính quyền địa phương'],
+                datasets: [{
+                    label: 'Số nhóm rủi ro phụ trách',
+                    data: [6, 7, 3, 4, 2],
+                    backgroundColor: ['#4a90e2', '#50c878', '#ffa500', '#ff6b6b', '#9c27b0'],
+                    borderColor: ['#1c6bbd', '#2da05d', '#e68a00', '#ff5252', '#7b1fa2'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Số nhóm rủi ro phụ trách'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+        
+        // Biểu đồ 7: Kiến nghị theo nhóm đối tượng
+        const recommendationsCtx = document.getElementById('recommendationsChart').getContext('2d');
+        const recommendationsChart = new Chart(recommendationsCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Cơ quan QLNN', 'Chủ đầu tư', 'Nhà thầu/Tư vấn'],
+                datasets: [{
+                    label: 'Số kiến nghị',
+                    data: [5, 4, 3],
+                    backgroundColor: ['#4a90e2', '#50c878', '#ffa500'],
+                    borderColor: ['#1c6bbd', '#2da05d', '#e68a00'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Số kiến nghị'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+        
+        // Biểu đồ 8: Tổng hợp ảnh hưởng các yếu tố rủi ro
+        const summaryCtx = document.getElementById('summaryChart').getContext('2d');
+        const summaryChart = new Chart(summaryCtx, {
+            type: 'line',
+            data: {
+                labels: ['Vật tư & VL', 'Tài chính & KT', 'Chính sách PL', 'Chủ đầu tư', 'Đơn vị tư vấn', 'Nhà thầu', 'Hợp đồng & ĐT', 'Thiết kế & KT', 'ĐK thực hiện', 'MT xã hội'],
+                datasets: [{
+                    label: 'Mức độ ảnh hưởng (%)',
+                    data: [90, 85, 80, 85, 80, 75, 70, 65, 60, 55],
+                    backgroundColor: 'rgba(74, 144, 226, 0.1)',
+                    borderColor: '#4a90e2',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#4a90e2',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 6,
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: 'Mức độ ảnh hưởng (%)'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+        
+        // Thêm hiệu ứng cuộn cho các phần
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.content-section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-section') === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Tự động kích hoạt tab đầu tiên khi load trang
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelector('.nav-link.active').click();
+        });
+    </script>
+</body>
+</html>
